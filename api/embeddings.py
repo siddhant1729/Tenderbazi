@@ -1,4 +1,4 @@
-"""Every embedding call goes through here (PLAN.md §4.1). Returns None instead of raising, so ranking
+"""Every embedding call goes through here. Returns None instead of raising, so ranking
 can fall back to keyword overlap when the key is missing or the network is down."""
 import logging
 import os

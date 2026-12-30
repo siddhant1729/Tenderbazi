@@ -1,4 +1,4 @@
-"""TinyFish wrapper. The only module in the repo that touches the live web (PLAN.md §3.2).
+"""TinyFish wrapper. The only module in the repo that touches the live web.
 
 TinyFish navigates every portal. Bid PDFs it finds that TinyFish Fetch can't read (GeM: Fetch has no Indian
 proxy) are downloaded directly over the Indian connection, here and nowhere else.

@@ -1,4 +1,4 @@
-"""Alerts: WhatsApp (Twilio sandbox) and email for a match (PLAN.md §3.5, H16–21).
+"""Alerts: WhatsApp (Twilio sandbox) and email for a match.
 
     POST /matches/{id}/alert   -> alert_match(id)   (demo button)
     after every sweep          -> auto_alert(profile_id): new, relevant, open ELIGIBLE matches
@@ -6,7 +6,7 @@
 A channel without credentials reports "not_configured" and the message preview is still returned,
 so the demo can show what would be sent. alerted_at is set only when a channel sent and no configured
 channel failed. "sent" means Twilio accepted the message: the sandbox still drops it later if the phone
-hasn't messaged the sandbox number in the last 24 h (rehearsal checklist in PLAN.md).
+hasn't messaged the sandbox number in the last 24 h.
 Before a demo: `python -m delivery.alerts reset` so the live sweep alerts again.
 """
 import asyncio

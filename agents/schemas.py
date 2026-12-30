@@ -1,4 +1,4 @@
-"""Agent-layer contracts (PLAN.md §3.1, §3.3). Everything downstream consumes these."""
+"""Agent-layer contracts. Everything downstream consumes these."""
 import re
 from datetime import datetime
 from typing import Literal

@@ -1,4 +1,4 @@
-"""Every LLM call goes through here (PLAN.md §4.1). Model names come from env only.
+"""Every LLM call goes through here. Model names come from env only.
 
 Provider: Groq's free tier (OpenAI-compatible API). gpt-oss supports strict JSON-schema output,
 so answers always match the Pydantic schema we pass.

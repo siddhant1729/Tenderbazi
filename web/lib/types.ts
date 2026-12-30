@@ -1,4 +1,4 @@
-// Mirrors api/schemas.py and PLAN.md §3.3–§3.5. Keep in sync with the backend.
+// Mirrors api/schemas.py. Keep in sync with the backend.
 
 export type Verdict = "ELIGIBLE" | "CHECK_DOCS" | "NOT_ELIGIBLE";
 export type AgentName = "gem" | "cppp" | "haryana" | "corrigenda" | "all";

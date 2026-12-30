@@ -63,7 +63,7 @@ def test_relaxation_does_not_apply_to_non_mse():
 
 
 def test_experience_is_check_docs_even_when_years_in_business_is_lower():
-    # PLAN §3.6: past experience needs proof -> CHECK_DOCS, never a hard fail
+    # past experience needs proof -> CHECK_DOCS, never a hard fail
     young = ProfileFacts(12_000_000, 1, ["Udyam"], ["Haryana"])
     r = evaluate(young, OPEN, el(past_experience_years=3), NOW)
     assert r.verdict == CHECK_DOCS

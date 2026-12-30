@@ -1,4 +1,4 @@
-"""Eligibility parser: bid document text -> PLAN.md §3.4 JSON, every criterion with its source clause.
+"""Eligibility parser: bid document text -> eligibility JSON, every criterion with its source clause.
 
     python -m api.eligibility bid.pdf        # parse a local PDF or .txt
     python -m api.eligibility 12             # parse tender id 12 from the DB (uses its doc_text)

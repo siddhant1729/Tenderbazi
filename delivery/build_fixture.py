@@ -1,6 +1,6 @@
-"""Build demo fixtures with real bid documents and parses (PLAN.md §3.7, H10–16 "Record fixtures").
+"""Build demo fixtures with real bid documents and parses.
 
-TinyFish Fetch can't reach GeM bid PDFs (PLAN.md §1), so documents saved from a browser are attached
+TinyFish Fetch can't reach GeM bid PDFs, so documents saved from a browser are attached
 to a recorded run here. Three steps:
 
     python -m agents.cli gem "storage rack" --record              # 1. live agent run -> fixture (bids + steps)

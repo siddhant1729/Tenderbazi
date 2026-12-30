@@ -1,4 +1,4 @@
-"""API request/response models (PLAN.md §3.5)."""
+"""API request/response models."""
 from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field

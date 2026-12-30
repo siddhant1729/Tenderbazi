@@ -1,4 +1,4 @@
-"""Sweep event bus on Redis (PLAN.md §3.3).
+"""Sweep event bus on Redis.
 
 Each event is appended to a log list (so a late SSE client can replay) and published on
 `sweep:{id}`. The publish payload is "<seq>|<json>", where seq is the log length after the push,

@@ -93,10 +93,8 @@ What exists right now:
 - [x] **Live document text for GeM**: Fetch, else a direct PDF download in `agents/`
 - [x] **Preflight + clean state**: `python scripts/preflight.py`, `python -m delivery.seed --reset`
 - [x] **Run on the real stack** (2026-10-25, Docker up, replay mode): sweep → 12 tenders, 4 agent cards, verdicts and clauses on every page; 116 + 22 tests pass
-- [ ] **Live sweeps returning bids**: agent runs now queue 2 at a time and are cut off and cancelled at 300 s; GeM is reachable but its goal still returns 0 bids (closing-soonest sort, see PLAN.md C5); CPPP's listing pages now need a captcha, so only its homepage list is readable. Demo with `FALLBACK_MODE=true` until then
-- [ ] **Twilio stage phone**: credentials set and verified; the phone still has to join the sandbox and receive one real alert. Then a hand click-through of "Sweep now" / "Send now" in a browser (see PLAN.md §9)
-
-The build order and interfaces are in [`PLAN.md`](PLAN.md).
+- [ ] **Live sweeps returning bids**: agent runs now queue 2 at a time and are cut off and cancelled at 300 s; GeM is reachable but its goal still returns 0 bids (closing-soonest sort); CPPP's listing pages now need a captcha, so only its homepage list is readable. Demo with `FALLBACK_MODE=true` until then
+- [ ] **Twilio stage phone**: credentials set and verified; the phone still has to join the sandbox and receive one real alert. Then a hand click-through of "Sweep now" / "Send now" in a browser
 
 ## Quickstart
 
@@ -151,7 +149,7 @@ Or run everything in Docker: `docker compose --profile app up -d --build` starts
 and the dashboard on :3000 (move a busy host port with e.g. `REDIS_PORT=6380`). A single-page fallback console is
 also served by the API at `/demo`.
 
-Before a demo (checklist at the end of [`PLAN.md`](PLAN.md)):
+Before a demo:
 
 ```bash
 python -m delivery.seed --reset   # wipe tenders, matches, alert flags and sweep logs; reseed Ramesh

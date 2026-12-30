@@ -1,4 +1,4 @@
-"""Verdict rules (PLAN.md §3.6). Pure functions: no DB, no network, easy to test.
+"""Verdict rules. Pure functions: no DB, no network, easy to test.
 
 NOT_ELIGIBLE  deadline passed | turnover short | limited to states not served
 CHECK_DOCS    needs proof we can't verify (past supply, certifications) | unreadable criterion | no parse

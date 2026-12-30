@@ -1,4 +1,4 @@
-"""Sweep orchestration: per-portal isolation and the blocked-portal contract (PLAN §3.2/§3.3).
+"""Sweep orchestration: per-portal isolation and the blocked-portal contract.
 No Redis/DB/web: publish and sweep_portal are replaced with fakes."""
 import asyncio
 from datetime import datetime, timedelta

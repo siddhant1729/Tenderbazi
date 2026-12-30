@@ -1,4 +1,4 @@
-"""A live sweep finishes on stage: known documents are reused, new ones are read after all/done (PLAN §3.3)."""
+"""A live sweep finishes on stage: known documents are reused, new ones are read after all/done."""
 import asyncio
 import json
 

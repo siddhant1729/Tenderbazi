@@ -70,7 +70,7 @@ web/        Next.js dashboard: profile form, live agents panel, matches, detail
 delivery/   Twilio/email alerts, seed profiles, fixtures, fallback mode, docker
 tests/      pytest suite (no API keys needed); web/ has its own vitest suite
 ```
-Current status and the pre-demo checklist live in `PLAN.md` §9. Before a demo: `python -m delivery.seed --reset`, then `python scripts/preflight.py` (must print READY).
+Before a demo: `python -m delivery.seed --reset`, then `python scripts/preflight.py` (must print READY).
 
 ## Core data model (starting point)
 - `Tender`: id, portal, bid_no (unique with portal), title, item, ministry/buyer, quantity, est_value, end_date, doc_url, doc_text, doc_source, eligibility (JSONB), eligibility_source, corrigenda (JSONB), created_at, updated_at
