@@ -4,7 +4,7 @@
 
 **AI web agents that find the Indian government tenders a small business can actually win, and tell it why.**
 
-Built on [TinyFish](https://tinyfish.ai) · HackIIITD 2026 · Team **L.C Hard**, JIIT Noida
+Built on [TinyFish](https://tinyfish.ai)
 
 `ELIGIBLE` 🟢 &nbsp;·&nbsp; `CHECK_DOCS` 🟠 &nbsp;·&nbsp; `NOT_ELIGIBLE` 🔴
 
@@ -82,7 +82,7 @@ flowchart LR
 
 ## Status
 
-This is a 24-hour hackathon build. What exists right now:
+What exists right now:
 
 - [x] **Agents layer** (`agents/`): TinyFish wrapper, schemas, goals for GeM / CPPP / Haryana, CLI, fixture recorder, offline replay
 - [x] **Backend** (`api/`): FastAPI, Postgres models + migrations, background sweeps with live SSE, eligibility parser on Groq's free tier (`openai/gpt-oss-120b`, strict JSON schema), rules matcher with keyword-overlap ranking and clause excerpts, parse cache + background parsing, daily corrigenda job, one demo clock (`DEMO_NOW`)
@@ -270,16 +270,3 @@ tests/       pytest suite for sweeps, eligibility, matcher, corrigenda
 | Consultant | CA firms and tender consultants, 25 clients | ₹4,999 / month |
 
 Channels: MSMEs and startups directly, CA firms and tender consultants, incubators and MSME associations.
-
-## Team
-
-| | Area |
-|---|---|
-| **Siddhant** (lead) | TinyFish agents, schemas, step events |
-| **Harsh** | Backend, eligibility parser, matcher |
-| **Aditya** | Next.js dashboard |
-| **Vandan** | Alerts, fixtures, fallback mode, Docker |
-
-<div align="center">
-<sub>Built in 24 hours at HackIIITD 2026, IIIT Delhi.</sub>
-</div>
