@@ -1,7 +1,6 @@
 # Tenderbazi — project context
 
 AI web agents that find the Indian government tenders a small business can actually win, and tell it why.
-Built at **HackIIITD 2026** (24h in-person final at IIITD) by team **L.C Hard, JIIT Noida**.
 **TinyFish API integration is mandatory** and must be the core of the product, not a bolt-on.
 
 ## Problem
@@ -52,7 +51,7 @@ run = client.agent.run(
 ```
 Check the installed SDK for exact method names/signatures before assuming; adapt the wrapper, not callers.
 
-## Hackathon scope (24h) — decided, don't expand
+## Scope — decided, don't expand
 - Portals: **GeM, CPPP, Haryana e-proc** only.
 - Scheduler: FastAPI background tasks / APScheduler + Redis pub/sub for SSE. **No Celery** (mention as scale path only).
 - WhatsApp: **Twilio sandbox**, not Meta Cloud API. Twilio trial accounts prefix outgoing SMS with "Sent from your Twilio trial account -"; whether the WhatsApp sandbox does too isn't confirmed, so check the first real send (the message still leads with the verdict either way). The stage phone must have sent the sandbox join message within 24 h.
@@ -63,12 +62,12 @@ Check the installed SDK for exact method names/signatures before assuming; adapt
 ## Stack
 Python 3.11+, FastAPI, SQLAlchemy 2 + Alembic, psycopg, Pydantic v2, Redis, PostgreSQL 16 + pgvector, TinyFish SDK, Groq free tier (`openai/gpt-oss-120b` eligibility parser via strict JSON-schema output; `openai/gpt-oss-20b` light tasks; no Anthropic key, so Claude is not used), keyword-overlap ranking (no OpenAI key), PyMuPDF (+ OCR fallback), Next.js + Tailwind, Twilio, Docker Compose.
 
-## Repo layout & ownership
+## Repo layout
 ```
-agents/     TinyFish client wrapper, portal goals, schemas, SSE step events   (Siddhant — lead)
-api/        FastAPI app, models, migrations, eligibility parser, matcher      (Harsh)
-web/        Next.js dashboard: profile form, live agents panel, matches, detail (Aditya)
-delivery/   Twilio/email alerts, seed profiles, fixtures, fallback mode, docker (Vandan)
+agents/     TinyFish client wrapper, portal goals, schemas, SSE step events
+api/        FastAPI app, models, migrations, eligibility parser, matcher
+web/        Next.js dashboard: profile form, live agents panel, matches, detail
+delivery/   Twilio/email alerts, seed profiles, fixtures, fallback mode, docker
 tests/      pytest suite (no API keys needed); web/ has its own vitest suite
 ```
 Current status and the pre-demo checklist live in `PLAN.md` §9. Before a demo: `python -m delivery.seed --reset`, then `python scripts/preflight.py` (must print READY).

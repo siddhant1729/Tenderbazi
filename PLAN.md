@@ -1,4 +1,4 @@
-# Tenderbazi — Build Plan (HackIIITD 2026)
+# Tenderbazi — Build Plan
 
 > One page everyone works from. Context, scope and rules live in [`CLAUDE.md`](CLAUDE.md); this file says **who builds what, in what order, against which interfaces.**
 > If you need to change an interface below, tell the owner and the people consuming it, then update this file.
@@ -34,17 +34,6 @@ Everything we build serves this script. If a task doesn't help this demo, it wai
 | Custom `max_steps` is rejected: HTTP 403 "Your account is not enabled for custom max steps yet". `max_duration_seconds` is accepted but soft (runs took 352 s, 471 s, 512 s) | `AGENT_LIMITS` caps time only (300 s); `agents/` enforces it at `AGENT_TIMEOUT` (300 s): stops waiting and cancels the run (`POST /v1/runs/{id}/cancel`; the SDK has no cancel) → error card with the portal link |
 | One agent run with tooltip/detail clicks ran 10+ min | Runs capped at 300 s (`AGENT_LIMITS` + `AGENT_TIMEOUT`, cancelled on TinyFish); keep goals cheap |
 | The plan runs 2 agents at once: a 3rd waited 197 s in TinyFish's queue and that wait counted against our 330 s timeout, so a GeM run that found 6 bids (385 s) was thrown away | `agents/` queues runs locally (`TINYFISH_CONCURRENCY`, default 2; GeM first), so the timeout only counts running time |
-
----
-
-## 2. Owners
-
-| Area | Owner | Folder | Branch |
-|---|---|---|---|
-| TinyFish agents, schemas, SSE step events | **Siddhant** (lead) | `agents/` | `feat/agents` |
-| FastAPI, DB models/migrations, eligibility parser, matcher | **Harsh** | `api/` | `feat/backend` |
-| Next.js dashboard | **Aditya** | `web/` | `feat/web` |
-| Alerts, seed data, fixtures, fallback, Docker | **Vandan** | `delivery/` | `feat/delivery` |
 
 ---
 
@@ -207,38 +196,38 @@ WEB_URL=http://localhost:3000                # where preflight expects the dashb
 Each block ends with a **checkpoint**: merge to `main`, and `main` must still run.
 
 ### H0–4 · Skeleton
-| Who | Task | Done when |
-|---|---|---|
-| Siddhant | `agents/client.py` wrapper, `schemas.py` (§3.1), goals for GeM/CPPP/Haryana with `output_schema` | `python -m agents.cli gem "steel rack"` prints validated `BidListing`s |
-| Siddhant | Record the first live GeM run → fixture (§3.7) | `delivery/fixtures/gem_steel_rack.json` exists with relevant, still-open bids |
-| Harsh | FastAPI app, SQLAlchemy models (Tender/Profile/Match), Alembic init, `/health`, `/profiles` | `alembic upgrade head` + `curl /health` OK |
-| Aditya | Next.js + Tailwind scaffold, layout, profile form (static) | Form renders, posts to a mock |
-| Vandan | `docker-compose.yml`: Postgres 16 + pgvector, Redis; `.env.example`; Ramesh seed profile | `docker compose up` → both healthy |
+| Task | Done when |
+|---|---|
+| `agents/client.py` wrapper, `schemas.py` (§3.1), goals for GeM/CPPP/Haryana with `output_schema` | `python -m agents.cli gem "steel rack"` prints validated `BidListing`s |
+| Record the first live GeM run → fixture (§3.7) | `delivery/fixtures/gem_steel_rack.json` exists with relevant, still-open bids |
+| FastAPI app, SQLAlchemy models (Tender/Profile/Match), Alembic init, `/health`, `/profiles` | `alembic upgrade head` + `curl /health` OK |
+| Next.js + Tailwind scaffold, layout, profile form (static) | Form renders, posts to a mock |
+| `docker-compose.yml`: Postgres 16 + pgvector, Redis; `.env.example`; Ramesh seed profile | `docker compose up` → both healthy |
 
 ### H4–10 · Data flowing
-| Who | Task | Done when |
-|---|---|---|
-| Siddhant | `sweep_portal` with `agent.stream` → StepEvents; `fetch_doc_text`; CPPP + Haryana goals | All 3 portals return bids or a clean `error` event |
-| Harsh | Upsert + dedupe on `(portal, bid_no)`; `POST /sweeps` background task; Redis pub → SSE endpoint | `curl -N /sweeps/{id}/events` streams steps |
-| Aditya | Profile form wired to API; **Live agents panel** consuming SSE (4 cards: status, step count, last message, bids found) | Clicking Sweep animates the cards |
-| Vandan | Fallback replay inside `sweep_portal` (with Siddhant); fixture recorder script | `FALLBACK_MODE=true` sweep looks identical in the UI |
+| Task | Done when |
+|---|---|
+| `sweep_portal` with `agent.stream` → StepEvents; `fetch_doc_text`; CPPP + Haryana goals | All 3 portals return bids or a clean `error` event |
+| Upsert + dedupe on `(portal, bid_no)`; `POST /sweeps` background task; Redis pub → SSE endpoint | `curl -N /sweeps/{id}/events` streams steps |
+| Profile form wired to API; **Live agents panel** consuming SSE (4 cards: status, step count, last message, bids found) | Clicking Sweep animates the cards |
+| Fallback replay inside `sweep_portal`; fixture recorder script | `FALLBACK_MODE=true` sweep looks identical in the UI |
 
 ### H10–16 · Intelligence  (**all fixtures recorded by H12**)
-| Who | Task | Done when |
-|---|---|---|
-| Harsh | LLM eligibility parser → §3.4 JSON (structured output, Pydantic-validated); PyMuPDF for PDFs | 5 real GeM docs parse with clauses |
-| Harsh | Matcher (§3.6) + ranking + `/profiles/{id}/matches`, `/matches/{id}` | Ramesh gets ≥1 of each verdict colour |
-| Siddhant | `search_corrigenda` + daily job (APScheduler); corrigenda agent card in SSE | A corrigendum shows on a match |
-| Aditya | Matches list (verdict chips green/amber/red, value, deadline countdown) | Renders real API data |
-| Vandan | Record fixtures: GeM, CPPP, Haryana × "storage rack" + doc texts + parses | Full demo runs with wifi off |
+| Task | Done when |
+|---|---|
+| LLM eligibility parser → §3.4 JSON (structured output, Pydantic-validated); PyMuPDF for PDFs | 5 real GeM docs parse with clauses |
+| Matcher (§3.6) + ranking + `/profiles/{id}/matches`, `/matches/{id}` | Ramesh gets ≥1 of each verdict colour |
+| `search_corrigenda` + daily job (APScheduler); corrigenda agent card in SSE | A corrigendum shows on a match |
+| Matches list (verdict chips green/amber/red, value, deadline countdown) | Renders real API data |
+| Record fixtures: GeM, CPPP, Haryana × "storage rack" + doc texts + parses | Full demo runs with wifi off |
 
 ### H16–21 · Demo polish → tag `v0.1-demo`
-| Who | Task | Done when |
-|---|---|---|
-| Vandan | Twilio sandbox WhatsApp alert + email; `/matches/{id}/alert`; auto-alert new ELIGIBLE matches | Message lands on the stage phone |
-| Aditya | Match detail page: verdict, reasons, **highlighted source clause**, doc checklist, source link | Matches the demo script, step 3 |
-| Harsh + Siddhant | Error states: portal blocked → "Open on portal" link; LLM failure → CHECK_DOCS | No blank screens or stack traces in UI |
-| All | Full demo dry run, live and fallback | Tag `v0.1-demo` |
+| Task | Done when |
+|---|---|
+| Twilio sandbox WhatsApp alert + email; `/matches/{id}/alert`; auto-alert new ELIGIBLE matches | Message lands on the stage phone |
+| Match detail page: verdict, reasons, **highlighted source clause**, doc checklist, source link | Matches the demo script, step 3 |
+| Error states: portal blocked → "Open on portal" link; LLM failure → CHECK_DOCS | No blank screens or stack traces in UI |
+| Full demo dry run, live and fallback | Tag `v0.1-demo` |
 
 ### H21–24 · Freeze
 - **Fixes only.** No new features, no refactors.
@@ -302,48 +291,48 @@ All §3.5 endpoints exist. Docker: `docker compose --profile app up -d --build` 
 - Twilio credentials set and verified (account active, Trial; read-only API check, nothing sent). The stage phone's sandbox join and the first real send are still open (S4).
 
 ### Left to implement (code)
-| # | Task | Owner | Notes |
-|---|---|---|---|
-| C1 | ✅ **Live GeM document text** (2026-10-24): Fetch → else direct PDF download in `agents/`; verified live on `showbidDocument/9845350` (19,776 chars, `source=direct`). The agent route was tried and can't read PDFs (§1) | Siddhant | done |
-| C2 | ✅ **CPPP + Haryana live runs** (2026-10-25): CPPP 3 bids (documents only behind expiring session links → CHECK_DOCS + stable list link); Haryana blocked by captcha after 26 steps → error card with portal link, replayed from its fixture. Cap: custom steps rejected, 300 s is soft → enforced by `agents/` at 300 s and the run cancelled on TinyFish | Siddhant | done |
-| C3 | ✅ Corrigenda checked for all 12 recorded bids: none real, so no fixture (the 4th card replays "0 new"). Matcher false positives fixed | Siddhant | done |
-| C5 | ✅ **GeM live goal returned 0 bids** (fixed 2026-10-25, Harsh). Causes: (1) GeM lists closing-soonest first and the short goal doesn't re-sort, so the 2-day window dropped every card → window is now tomorrow onward (`MIN_CLOSE_DAYS=1`); (2) the agent reports "nothing relevant" as `blocked` → `agents/` shows a block only when the reason names a captcha/login/unreachable site, else "No relevant open bids"; (3) our 300 s timeout cut off runs that finished at 319 s → `AGENT_TIMEOUT` 480 s; (4) live keyword is "steel almirah" (a real GeM category). Verified live 2026-10-25: 16 steps, **7 real open bids** (Steel Almirah / Cabinets from Railways, MoD, Haryana Higher Education…) with real `showbidDocument` links. `LIVE_PORTALS=gem` runs GeM live and replays CPPP/Haryana (C6) | Harsh | |
-| C6 | 🟡 CPPP and Haryana live goals: read only the public homepage "Latest Tenders" lists, never a search form (they need a captcha). Then rerun each live on its own (6 min wall clock) | Siddhant | C5 |
-| C4 | Optional, cut first: email via `SMTP_URL` (code done, needs an SMTP account, e.g. a Gmail app password) | Vandan | |
+| # | Task | Notes |
+|---|---|---|
+| C1 | ✅ **Live GeM document text** (2026-10-24): Fetch → else direct PDF download in `agents/`; verified live on `showbidDocument/9845350` (19,776 chars, `source=direct`). The agent route was tried and can't read PDFs (§1) | done |
+| C2 | ✅ **CPPP + Haryana live runs** (2026-10-25): CPPP 3 bids (documents only behind expiring session links → CHECK_DOCS + stable list link); Haryana blocked by captcha after 26 steps → error card with portal link, replayed from its fixture. Cap: custom steps rejected, 300 s is soft → enforced by `agents/` at 300 s and the run cancelled on TinyFish | done |
+| C3 | ✅ Corrigenda checked for all 12 recorded bids: none real, so no fixture (the 4th card replays "0 new"). Matcher false positives fixed | done |
+| C5 | ✅ **GeM live goal returned 0 bids** (fixed 2026-10-25). Causes: (1) GeM lists closing-soonest first and the short goal doesn't re-sort, so the 2-day window dropped every card → window is now tomorrow onward (`MIN_CLOSE_DAYS=1`); (2) the agent reports "nothing relevant" as `blocked` → `agents/` shows a block only when the reason names a captcha/login/unreachable site, else "No relevant open bids"; (3) our 300 s timeout cut off runs that finished at 319 s → `AGENT_TIMEOUT` 480 s; (4) live keyword is "steel almirah" (a real GeM category). Verified live 2026-10-25: 16 steps, **7 real open bids** (Steel Almirah / Cabinets from Railways, MoD, Haryana Higher Education…) with real `showbidDocument` links. `LIVE_PORTALS=gem` runs GeM live and replays CPPP/Haryana (C6) | |
+| C6 | 🟡 CPPP and Haryana live goals: read only the public homepage "Latest Tenders" lists, never a search form (they need a captcha). Then rerun each live on its own (6 min wall clock) | C5 |
+| C4 | Optional, cut first: email via `SMTP_URL` (code done, needs an SMTP account, e.g. a Gmail app password) | |
 
 Not building (by choice): OCR for scanned PDFs (every GeM bid seen has a text layer), real embeddings (no OpenAI key; keyword overlap is enough), Browser API (phase 2).
 
 ### Left to do (setup, data, rehearsal)
-| # | Task | Owner | Blocked on |
-|---|---|---|---|
-| S1 | ✅ Docker running (2026-10-25): `docker compose up -d`, `alembic upgrade head`, `seed --reset`, 116 + 22 tests, sweep in replay mode end to end | Siddhant | — |
-| S2 | ✅ Real fixtures: `gem_storage_rack`, `cppp_storage_rack`, `haryana_storage_rack`, `gem_steel_almirah`, all "fixture OK". **No NOT_ELIGIBLE from real data** (1 ELIGIBLE, 11 CHECK_DOCS) | Vandan + Siddhant | — |
-| S3 | 🟡 3 of 5 real GeM docs parsed with verbatim clauses (NIT Warangal rack, IIM Indore, GeM 9998812) | Harsh | — |
-| S4 | 🟡 Twilio sandbox (free trial): `TWILIO_*` keys ✅ and verified, `ALERT_WHATSAPP_TO` ✅ set; stage phone joined to the sandbox and one real alert sent still open | Vandan | phone |
-| S5 | Full dry run live + fallback (checklist below), clicking "Sweep now" and "Send now" by hand in a browser (only screenshotted so far), then tag `v0.1-demo` | All | S2, S4 |
-| S7 | Merge `feat/web-stitch` into `main` after the hand click-through | Siddhant | S5 |
-| S6 | H21–24 freeze: fixes only, rehearse twice per mode, decide presenter / driver | All | S5 |
+| # | Task | Blocked on |
+|---|---|---|
+| S1 | ✅ Docker running (2026-10-25): `docker compose up -d`, `alembic upgrade head`, `seed --reset`, 116 + 22 tests, sweep in replay mode end to end | — |
+| S2 | ✅ Real fixtures: `gem_storage_rack`, `cppp_storage_rack`, `haryana_storage_rack`, `gem_steel_almirah`, all "fixture OK". **No NOT_ELIGIBLE from real data** (1 ELIGIBLE, 11 CHECK_DOCS) | — |
+| S3 | 🟡 3 of 5 real GeM docs parsed with verbatim clauses (NIT Warangal rack, IIM Indore, GeM 9998812) | — |
+| S4 | 🟡 Twilio sandbox (free trial): `TWILIO_*` keys ✅ and verified, `ALERT_WHATSAPP_TO` ✅ set; stage phone joined to the sandbox and one real alert sent still open | phone |
+| S5 | Full dry run live + fallback (checklist below), clicking "Sweep now" and "Send now" by hand in a browser (only screenshotted so far), then tag `v0.1-demo` | S2, S4 |
+| S7 | Merge `feat/web-stitch` into `main` after the hand click-through | S5 |
+| S6 | H21–24 freeze: fixes only, rehearse twice per mode, decide presenter / driver | S5 |
 
-| Block | Task | Owner | Status | Notes |
-|---|---|---|---|---|
-| H0–4 | TinyFish wrapper, schemas, goals, CLI | Siddhant | ✅ | merged to `main` |
-| H0–4 | First live GeM fixture | Siddhant | ✅ | `gem_steel_rack` retired; replaced by `gem_storage_rack` + `gem_steel_almirah` (Phase 5) |
-| H0–4 | FastAPI, models, Alembic, `/health`, `/profiles` | Harsh | ✅ | |
-| H0–4 | `docker-compose.yml`, Ramesh seed | Vandan | ✅ | `python -m delivery.seed` |
-| H0–4 | Next.js scaffold + profile form | Aditya (built by Harsh) | ✅ | `web/`, Next.js 16 + Tailwind 4; Ramesh demo fill button |
-| H4–10 | Upsert + dedupe, `POST /sweeps`, Redis → SSE | Harsh | ✅ | late clients replay the full log |
-| H4–10 | `sweep_portal` streaming, `fetch_doc_text`, CPPP + Haryana goals | Siddhant | 🟡 | GeM live run ✅ via Indian proxy (10 bids, 8 steps). GeM doc text ✅ via direct PDF download when Fetch fails (C1). CPPP + Haryana run live and recorded (C2). Runs capped at 300 s (custom step cap rejected by TinyFish). |
-| H4–10 | Fallback replay | Vandan + Siddhant | ✅ | replays steps with delays; missing fixtures → error card with portal link |
-| H4–10 | Live agents panel (SSE) | Aditya (built by Harsh) | ✅ | 4 cards from §3.3 events; survives reconnect replays; `?sweep=` follows a running sweep |
-| H10–16 | LLM eligibility parser + PyMuPDF | Harsh | 🟡 | Groq free tier (Claude removed). 3 of 5 real GeM docs parsed on Groq with verbatim clauses (see S3) |
-| H10–16 | Matcher + embeddings + `/profiles/{id}/matches`, `/matches/{id}` | Harsh | ✅ | keyword-overlap ranking; clause excerpts for highlighting |
-| H10–16 | `search_corrigenda` daily job + corrigenda card | Siddhant (backend wiring: Harsh) | ✅ | 4th SSE card in every sweep; daily 07:00 IST job + `POST /corrigenda/check`; extensions move `end_date`; shown as info reasons with links. Fallback reads `delivery/fixtures/{portal}_corrigenda.json` (`{bid_no: [Corrigendum]}`); none recorded yet |
-| H10–16 | Matches list UI | Aditya (built by Harsh) | ✅ | verdict chips with text labels, value, deadline countdown, fit; low-relevance folded. Restyled to the Stitch design with 4 tabs (2026-10-25) |
-| H10–16 | Fixtures GeM/CPPP/Haryana × "storage rack" + doc texts + parses | Vandan | ✅ | Recorded (S2): GeM, CPPP, Haryana (blocked) + GeM steel almirah, all "fixture OK"; only 1 GeM doc parsed into a fixture |
-| H16–21 | Twilio WhatsApp + email, `/matches/{id}/alert` | Vandan (built by Harsh) | 🟡 | `delivery/alerts.py`: Twilio REST + SMTP, endpoint, auto-alert after sweeps; tested with stubs. Needs `TWILIO_*` + stage phone joined to the sandbox to send for real |
-| H16–21 | Match detail page with highlighted clause | Aditya (built by Harsh) | ✅ | clause highlighted in the bid text, checklist, corrigenda, alert button with message preview |
-| H16–21 | Error states (blocked portal link, LLM failure → CHECK_DOCS) | Harsh + Siddhant | ✅ | "Open on portal" cards, API-down / DB-down banners, reconnect notice, 404 pages |
-| H21–24 | README, dry runs, tag `v0.1-demo` | All | 🟡 | README current. No tag yet. Dry runs and the tag wait for real fixtures and the Twilio sandbox (needs keys) |
+| Block | Task | Status | Notes |
+|---|---|---|---|
+| H0–4 | TinyFish wrapper, schemas, goals, CLI | ✅ | merged to `main` |
+| H0–4 | First live GeM fixture | ✅ | `gem_steel_rack` retired; replaced by `gem_storage_rack` + `gem_steel_almirah` (Phase 5) |
+| H0–4 | FastAPI, models, Alembic, `/health`, `/profiles` | ✅ | |
+| H0–4 | `docker-compose.yml`, Ramesh seed | ✅ | `python -m delivery.seed` |
+| H0–4 | Next.js scaffold + profile form | ✅ | `web/`, Next.js 16 + Tailwind 4; Ramesh demo fill button |
+| H4–10 | Upsert + dedupe, `POST /sweeps`, Redis → SSE | ✅ | late clients replay the full log |
+| H4–10 | `sweep_portal` streaming, `fetch_doc_text`, CPPP + Haryana goals | 🟡 | GeM live run ✅ via Indian proxy (10 bids, 8 steps). GeM doc text ✅ via direct PDF download when Fetch fails (C1). CPPP + Haryana run live and recorded (C2). Runs capped at 300 s (custom step cap rejected by TinyFish). |
+| H4–10 | Fallback replay | ✅ | replays steps with delays; missing fixtures → error card with portal link |
+| H4–10 | Live agents panel (SSE) | ✅ | 4 cards from §3.3 events; survives reconnect replays; `?sweep=` follows a running sweep |
+| H10–16 | LLM eligibility parser + PyMuPDF | 🟡 | Groq free tier (Claude removed). 3 of 5 real GeM docs parsed on Groq with verbatim clauses (see S3) |
+| H10–16 | Matcher + embeddings + `/profiles/{id}/matches`, `/matches/{id}` | ✅ | keyword-overlap ranking; clause excerpts for highlighting |
+| H10–16 | `search_corrigenda` daily job + corrigenda card | ✅ | 4th SSE card in every sweep; daily 07:00 IST job + `POST /corrigenda/check`; extensions move `end_date`; shown as info reasons with links. Fallback reads `delivery/fixtures/{portal}_corrigenda.json` (`{bid_no: [Corrigendum]}`); none recorded yet |
+| H10–16 | Matches list UI | ✅ | verdict chips with text labels, value, deadline countdown, fit; low-relevance folded. Restyled to the Stitch design with 4 tabs (2026-10-25) |
+| H10–16 | Fixtures GeM/CPPP/Haryana × "storage rack" + doc texts + parses | ✅ | Recorded (S2): GeM, CPPP, Haryana (blocked) + GeM steel almirah, all "fixture OK"; only 1 GeM doc parsed into a fixture |
+| H16–21 | Twilio WhatsApp + email, `/matches/{id}/alert` | 🟡 | `delivery/alerts.py`: Twilio REST + SMTP, endpoint, auto-alert after sweeps; tested with stubs. Needs `TWILIO_*` + stage phone joined to the sandbox to send for real |
+| H16–21 | Match detail page with highlighted clause | ✅ | clause highlighted in the bid text, checklist, corrigenda, alert button with message preview |
+| H16–21 | Error states (blocked portal link, LLM failure → CHECK_DOCS) | ✅ | "Open on portal" cards, API-down / DB-down banners, reconnect notice, 404 pages |
+| H21–24 | README, dry runs, tag `v0.1-demo` | 🟡 | README current. No tag yet. Dry runs and the tag wait for real fixtures and the Twilio sandbox (needs keys) |
 
 Not built, by choice: OCR for scanned bid PDFs (CLAUDE.md stack). Every GeM bid PDF tested so far has a text layer; `build_fixture attach` reports a document with no text instead of guessing.
 
