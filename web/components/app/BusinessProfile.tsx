@@ -126,7 +126,7 @@ export default function BusinessProfile() {
             {latest ? (
               <>
                 <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  How TenderHawk read <b className="font-semibold text-slate-900">{latest.tender.title}</b>
+                  How Tenderbazi read <b className="font-semibold text-slate-900">{latest.tender.title}</b>
                   {latest.tender.buyer ? <> for {latest.tender.buyer}</> : null}.
                 </p>
                 <ul className="flex flex-col gap-2">
@@ -138,7 +138,7 @@ export default function BusinessProfile() {
                 </ul>
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-navy p-4 text-white">
                   <div>
-                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">TenderHawk verdict</p>
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Tenderbazi verdict</p>
                     <p className="font-heading text-sm font-bold text-amber-400 sm:text-base">{verdictLabel(latest.verdict, latest.reasons)}</p>
                   </div>
                   <Link href={`/matches/${latest.id}`} className="rounded-lg bg-amber px-3.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-amber-hover">Review</Link>

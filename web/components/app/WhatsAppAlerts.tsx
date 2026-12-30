@@ -93,7 +93,7 @@ export default function WhatsAppAlerts() {
               <div className="flex items-center gap-3">
                 <div className="relative flex h-10 w-10 items-center justify-center rounded-full border border-slate-700 bg-[#18263D] text-amber-400"><Icon name="radar" className="h-5 w-5" /></div>
                 <div className="flex flex-col">
-                  <span className="font-heading text-sm font-bold text-white sm:text-base">TenderHawk</span>
+                  <span className="font-heading text-sm font-bold text-white sm:text-base">Tenderbazi</span>
                   <span className="text-xs text-slate-400">WhatsApp preview · {p?.name ?? "…"}</span>
                 </div>
               </div>

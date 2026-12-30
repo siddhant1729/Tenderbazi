@@ -57,7 +57,7 @@ def _closes(end: datetime) -> str:
 def format_message(m: dict) -> str:
     """WhatsApp/email text for one match: tender, value, deadline, verdict, reasons, checklist, link."""
     t = m["tender"]
-    head = [f"{VERDICT_ICON.get(m['verdict'], '')} TenderHawk · {VERDICT_LABEL.get(m['verdict'], m['verdict'])}",
+    head = [f"{VERDICT_ICON.get(m['verdict'], '')} Tenderbazi · {VERDICT_LABEL.get(m['verdict'], m['verdict'])}",
             f"*{t['title']}*"]
     meta = [x for x in (t.get("buyer"), inr(t["est_value"]) if t.get("est_value") else None,
                         f"closes {_closes(t['end_date'])}") if x]
@@ -198,7 +198,7 @@ async def alert_match(match_id: int) -> dict | None:
     # ALERT_WHATSAPP_TO (the stage phone joined to the sandbox) wins over the profile's number.
     wa_to = _env("ALERT_WHATSAPP_TO") or (m["profile"]["phone"] or "")
     mail_to = _env("ALERT_EMAIL_TO") or (m["profile"]["email"] or "")
-    subject = f"TenderHawk: {VERDICT_LABEL.get(m['verdict'], m['verdict'])} · {m['tender']['title'][:80]}"
+    subject = f"Tenderbazi: {VERDICT_LABEL.get(m['verdict'], m['verdict'])} · {m['tender']['title'][:80]}"
     whatsapp, email = await asyncio.gather(send_whatsapp(wa_to, body), send_email(mail_to, subject, body))
     statuses = (whatsapp, email)
     sent = "sent" in statuses

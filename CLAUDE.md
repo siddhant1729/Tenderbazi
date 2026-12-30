@@ -1,4 +1,4 @@
-# TenderHawk — project context
+# Tenderbazi — project context
 
 AI web agents that find the Indian government tenders a small business can actually win, and tell it why.
 Built at **HackIIITD 2026** (24h in-person final at IIITD) by team **L.C Hard, JIIT Noida**.

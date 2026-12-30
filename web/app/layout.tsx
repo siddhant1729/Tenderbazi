@@ -8,7 +8,7 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"
                                 display: "swap" });
 
 export const metadata: Metadata = {
-  title: "TenderHawk",
+  title: "Tenderbazi",
   description: "AI web agents that find the government tenders a small business can actually win, and tell it why.",
 };
 

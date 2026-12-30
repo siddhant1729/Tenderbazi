@@ -18,7 +18,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
       cache: "no-store",
     });
   } catch {
-    throw new ApiError(0, `Can't reach the TenderHawk API at ${API_URL}. Is it running?`);
+    throw new ApiError(0, `Can't reach the Tenderbazi API at ${API_URL}. Is it running?`);
   }
   if (!res.ok) {
     let detail = res.statusText;

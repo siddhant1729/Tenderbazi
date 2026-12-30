@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+psycopg://tenderhawk:tenderhawk@localhost:5432/tenderhawk")
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+psycopg://tenderbazi:tenderbazi@localhost:5432/tenderbazi")
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIM", "1536"))
 # Browser origins allowed to call the API (the Next.js dashboard). Comma-separated; "*" allows any.

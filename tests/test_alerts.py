@@ -30,7 +30,7 @@ def clean_env(monkeypatch):
 
 def test_message_has_everything_the_plan_lists():
     body = alerts.format_message(MATCH)
-    assert body.splitlines()[0] == "🟢 TenderHawk · Eligible"
+    assert body.splitlines()[0] == "🟢 Tenderbazi · Eligible"
     assert "*Supply of steel storage racks*" in body
     assert "MoD · ₹18.5 L · closes 28 Oct, 03:00 PM" in body
     assert "✅ Turnover met (₹1.2 Cr ≥ ₹50 L)" in body and "⚠️ Needs 3 years past-supply proof" in body
@@ -42,7 +42,7 @@ def test_long_message_is_trimmed_but_keeps_header_and_link():
     m = {**MATCH, "reasons": [{"kind": "warn", "text": "x" * 200}] * 20}
     body = alerts.format_message(m)
     assert len(body) <= alerts.WHATSAPP_MAX
-    assert body.startswith("🟢 TenderHawk") and body.endswith("🔗 https://bidplus.gem.gov.in/x") and "…" in body
+    assert body.startswith("🟢 Tenderbazi") and body.endswith("🔗 https://bidplus.gem.gov.in/x") and "…" in body
 
 
 def _twilio_env(monkeypatch):

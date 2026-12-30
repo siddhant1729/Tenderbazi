@@ -1,4 +1,4 @@
-# TenderHawk dashboard. NEXT_PUBLIC_API_URL is the API address as the *browser* sees it.
+# Tenderbazi dashboard. NEXT_PUBLIC_API_URL is the API address as the *browser* sees it.
 FROM node:24-alpine AS build
 WORKDIR /web
 COPY package.json package-lock.json ./

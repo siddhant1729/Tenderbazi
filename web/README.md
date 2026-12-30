@@ -1,7 +1,7 @@
-# TenderHawk dashboard (Next.js)
+# Tenderbazi dashboard (Next.js)
 
 Profile form, live agents panel, matches list and match detail with highlighted source clauses.
-It talks only to the TenderHawk API (`api/`); it never touches the live web itself.
+It talks only to the Tenderbazi API (`api/`); it never touches the live web itself.
 
 ```bash
 cp .env.example .env.local        # NEXT_PUBLIC_API_URL, default http://localhost:8000

@@ -5,13 +5,13 @@ services:
   db:
     image: pgvector/pgvector:pg16
     environment:
-      POSTGRES_USER: tenderhawk
-      POSTGRES_PASSWORD: tenderhawk
-      POSTGRES_DB: tenderhawk
+      POSTGRES_USER: tenderbazi
+      POSTGRES_PASSWORD: tenderbazi
+      POSTGRES_DB: tenderbazi
     ports: ["${POSTGRES_PORT:-5432}:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tenderhawk -d tenderhawk"]
+      test: ["CMD-SHELL", "pg_isready -U tenderbazi -d tenderbazi"]
       interval: 3s
       retries: 20
   redis:
@@ -28,7 +28,7 @@ services:
       - path: .env
         required: false
     environment:
-      DATABASE_URL: postgresql+psycopg://tenderhawk:tenderhawk@db:5432/tenderhawk
+      DATABASE_URL: postgresql+psycopg://tenderbazi:tenderbazi@db:5432/tenderbazi
       REDIS_URL: redis://redis:6379/0
       WEB_ORIGINS: ${WEB_ORIGINS:-http://localhost:${WEB_PORT:-3000},http://127.0.0.1:${WEB_PORT:-3000}}
     ports: ["${API_PORT:-8000}:8000"]

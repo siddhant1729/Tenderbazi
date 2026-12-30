@@ -1,4 +1,4 @@
-"""TenderHawk API. Run: uvicorn api.main:app --reload"""
+"""Tenderbazi API. Run: uvicorn api.main:app --reload"""
 import asyncio
 import logging
 import uuid
@@ -35,7 +35,7 @@ async def lifespan(app: FastAPI):
 
 
 log = logging.getLogger("api.main")
-app = FastAPI(title="TenderHawk", lifespan=lifespan)
+app = FastAPI(title="Tenderbazi", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=WEB_ORIGINS, allow_methods=["*"], allow_headers=["*"])
 
 

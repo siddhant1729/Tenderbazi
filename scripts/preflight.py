@@ -249,7 +249,7 @@ def ports():
         elif ours[svc]:
             report("PASS", f"port {port}", f"{svc}")
         else:
-            report("FAIL", f"port {port}", f"in use, but not by a healthy TenderHawk {svc}")
+            report("FAIL", f"port {port}", f"in use, but not by a healthy Tenderbazi {svc}")
 
 
 def main() -> int:

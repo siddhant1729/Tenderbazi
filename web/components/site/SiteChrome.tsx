@@ -38,7 +38,7 @@ export function SiteFooter({ cta = true }: { cta?: boolean }) {
           </div>
         )}
         <p className={`${cta ? "pt-8" : ""} max-w-4xl text-xs leading-relaxed text-slate-400`}>
-          TenderHawk · built at HackIIITD 2026 by team L.C Hard, JIIT Noida · Read-only: never submits bids, never
+          Tenderbazi · built at HackIIITD 2026 by team L.C Hard, JIIT Noida · Read-only: never submits bids, never
           bypasses captchas · Sources: Ministry of Commerce &amp; Industry, GeM FY 2025–26 results; Public Procurement
           Policy for MSEs Order, 2012 (amended 2018).
         </p>

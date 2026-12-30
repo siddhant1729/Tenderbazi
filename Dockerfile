@@ -1,4 +1,4 @@
-# TenderHawk API (FastAPI + agents + delivery). Built by `docker compose --profile app up`.
+# Tenderbazi API (FastAPI + agents + delivery). Built by `docker compose --profile app up`.
 FROM python:3.13-slim
 WORKDIR /app
 ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1

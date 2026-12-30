@@ -26,7 +26,7 @@ export default function HealthBanner() {
     return (
       <div role="alert" className="bg-bad-bg text-bad text-sm">
         <div className="mx-auto max-w-6xl px-4 py-2">
-          Can’t reach the TenderHawk API at <code>{API_URL}</code>. Start it with{" "}
+          Can’t reach the Tenderbazi API at <code>{API_URL}</code>. Start it with{" "}
           <code>uvicorn api.main:app</code>.
         </div>
       </div>

@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🦅 TenderHawk
+# 🦅 Tenderbazi
 
 **AI web agents that find the Indian government tenders a small business can actually win, and tell it why.**
 
@@ -23,7 +23,7 @@ Government procurement is one of the biggest markets an Indian small business ca
 
 So owners check portals late at night, or pay consultants **₹5–20k a month** to do it for them.
 
-## What TenderHawk does
+## What Tenderbazi does
 
 | | Step | How |
 |---|---|---|
@@ -86,7 +86,7 @@ This is a 24-hour hackathon build. What exists right now:
 
 - [x] **Agents layer** (`agents/`): TinyFish wrapper, schemas, goals for GeM / CPPP / Haryana, CLI, fixture recorder, offline replay
 - [x] **Backend** (`api/`): FastAPI, Postgres models + migrations, background sweeps with live SSE, eligibility parser on Groq's free tier (`openai/gpt-oss-120b`, strict JSON schema), rules matcher with keyword-overlap ranking and clause excerpts, parse cache + background parsing, daily corrigenda job, one demo clock (`DEMO_NOW`)
-- [x] **Dashboard** (`web/`): Next.js 16, built from the Google Stitch "TenderHawk" design — landing page, onboarding, and per-profile tabs (Live Matches, Watched Portals, Business Profile, WhatsApp Alerts) that share one live sweep over SSE; match detail with the source clause highlighted in the bid text. Only real data is shown (no mockup claims)
+- [x] **Dashboard** (`web/`): Next.js 16, built from the Google Stitch "Tenderbazi" design — landing page, onboarding, and per-profile tabs (Live Matches, Watched Portals, Business Profile, WhatsApp Alerts) that share one live sweep over SSE; match detail with the source clause highlighted in the bid text. Only real data is shown (no mockup claims)
 - [x] **Alerts** (`delivery/alerts.py`): WhatsApp via the Twilio sandbox and email via SMTP; `POST /matches/{id}/alert`; new eligible matches are alerted after each sweep
 - [x] **Infra** (`delivery/`): Docker Compose for Postgres and Redis (plus API and dashboard images), Ramesh seed profile, fixture builder
 - [x] **Real fixtures**: GeM storage rack (parsed, ELIGIBLE), CPPP storage rack (3 bids, no readable documents), Haryana (captcha: replays as the blocked card), GeM steel almirah (8 bids). Real verdict mix: 1 ELIGIBLE, 11 CHECK_DOCS, 0 NOT_ELIGIBLE
@@ -103,8 +103,8 @@ The build order and interfaces are in [`PLAN.md`](PLAN.md).
 Requires Python 3.11+, Docker, a [TinyFish API key](https://tinyfish.ai) and a free [Groq API key](https://console.groq.com). No Anthropic or OpenAI key is needed.
 
 ```bash
-git clone https://github.com/siddhant1729/Tenderhawk.git
-cd Tenderhawk
+git clone https://github.com/siddhant1729/Tenderbazi.git
+cd Tenderbazi
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # then fill in the keys
@@ -256,7 +256,7 @@ tests/       pytest suite for sweeps, eligibility, matcher, corrigenda
 ## Ground rules
 
 - 🚫 **Never bypass a captcha.** A blocked portal is skipped and the user gets a direct link.
-- 👀 **Read-only.** TenderHawk never submits or participates in a bid.
+- 👀 **Read-only.** Tenderbazi never submits or participates in a bid.
 - 🇮🇳 Agent runs go through an Indian proxy, because government portals drop connections from foreign IPs.
 - ⏱️ At most 2 agents run at once (the plan's limit; GeM starts first, the rest wait locally, not in TinyFish's queue), and each run is cut off at 300 s and cancelled on TinyFish (its own 300 s cap is soft), so a stuck portal becomes an error card with a direct link, not a sweep that never ends or keeps billing.
 - 🔑 Config comes from env vars only; secrets never enter the repo.

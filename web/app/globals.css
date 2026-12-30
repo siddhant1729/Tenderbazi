@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* TenderHawk palette, from the Stitch design system ("TenderHawk AI Tender Intelligence"): navy chrome, amber
+/* Tenderbazi palette, from the Stitch design system ("Tenderbazi AI Tender Intelligence"): navy chrome, amber
    actions, a soft grey canvas with white cards, and green / amber / red kept for verdicts only.
    Fonts are self-hosted by next/font at build time, so the dashboard still renders with no network. */
 @theme {

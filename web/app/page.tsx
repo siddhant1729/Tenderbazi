@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 
-// Landing page, from the Stitch "TenderHawk - Home" screen. Pricing is pitch only: no billing behind it.
+// Landing page, from the Stitch "Tenderbazi - Home" screen. Pricing is pitch only: no billing behind it.
 
 const STEPS = [
   ["Tell us your business", "Products, HSN codes, turnover, Udyam / Startup India / ISO, states you serve. Two minutes."],
@@ -47,7 +47,7 @@ export default function Landing() {
               <p className="text-xs text-slate-400">Read-only · never submits bids · every verdict cites the bid clause</p>
             </div>
 
-            <div className="relative flex flex-col gap-4 lg:col-span-5" aria-label="Example of what TenderHawk shows">
+            <div className="relative flex flex-col gap-4 lg:col-span-5" aria-label="Example of what Tenderbazi shows">
               <div className="rounded-xl border border-slate-800 bg-[#111C2E] p-5 shadow-2xl">
                 <div className="mb-3.5 flex items-center justify-between border-b border-slate-800/80 pb-3.5">
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Agents sweeping · example</span>
@@ -70,7 +70,7 @@ export default function Landing() {
               </div>
               <div className="rounded-xl border border-slate-200/90 bg-white p-5 text-slate-900 shadow-2xl lg:translate-x-2">
                 <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-emerald-700">
-                  <span>TenderHawk</span><span>·</span><span>WhatsApp</span><span>·</span><span className="text-slate-400">example</span>
+                  <span>Tenderbazi</span><span>·</span><span>WhatsApp</span><span>·</span><span className="text-slate-400">example</span>
                 </div>
                 <h2 className="text-base font-bold leading-snug text-slate-900">New match on GeM: steel storage racks</h2>
                 <p className="mb-3.5 mt-1 text-xs font-medium text-slate-500">Ministry of Defence · ₹18.5 L · closes 28 Oct</p>

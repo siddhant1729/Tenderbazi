@@ -9,4 +9,4 @@ def test_demo_page_is_served():
     r = TestClient(app).get("/demo")  # no `with`: skip lifespan, so no scheduler starts
     assert r.status_code == 200
     assert r.headers["content-type"].startswith("text/html")
-    assert "TenderHawk" in r.text and "EventSource" in r.text
+    assert "Tenderbazi" in r.text and "EventSource" in r.text
